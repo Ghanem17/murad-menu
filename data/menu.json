@@ -1,4 +1,5 @@
 {
+  "feature": {"ar": "فطور مراد", "en": "Murad Breakfast", "i": "img/feature-breakfast.webp"},
   "groups": [
     {"k": "kitchen", "ar": "المطبخ", "en": "Kitchen", "sa": "شرقي وغربي ومشاوي", "se": "Oriental, western & grills", "tile": "مشويات"},
     {"k": "cafe", "ar": "الكافيه", "en": "Cafe", "sa": "قهوة وعصائر وكوكتيلات", "se": "Coffee, juices & cocktails", "tile": "المشروبات الساخنة"},

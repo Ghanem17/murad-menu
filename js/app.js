@@ -1,5 +1,5 @@
 // Murad menu: landing film + "Plates" menu. Content lives in data/menu.json.
-let DATA = [], GROUPS = [], BEST = [];
+let DATA = [], GROUPS = [], BEST = [], FEATURE = null;   // FEATURE: the big photo under the category bar (menu.json "feature")
 let L = 'ar';
 try { L = localStorage.getItem('murad-lang') || 'ar'; } catch (e) {}
 const $ = s => document.querySelector(s);
@@ -33,6 +33,8 @@ function render() {
       <div class="grid${s.compact ? ' small' : ''}">${s.items.map((it, ii) => dish(it, s, si, ii)).join('')}</div></section>`;
   });
   $('#list').innerHTML = h;
+  if (FEATURE) $('#list').insertAdjacentHTML('afterbegin', `<button class="feature" id="feature"><img src="${FEATURE.i}" alt="${esc(nm(FEATURE))}" fetchpriority="high"><span class="cap"><b>${esc(nm(FEATURE))}</b><small>${esc(alt(FEATURE))}</small></span></button>`);
+  const fb = $('#feature'); if (fb) fb.onclick = serveFeature;
   document.querySelectorAll('#list [data-k]').forEach(b => b.onclick = () => serve(b.dataset.k));
   document.querySelectorAll('.cat').forEach(c => c.onclick = () => { const el = document.getElementById(c.dataset.t); if (el) scrollTo({top: el.offsetTop - 165, behavior: 'smooth'}); });
   spy(); search();
@@ -49,7 +51,7 @@ function spy() {
 function search() {
   const q = norm($('#q').value.trim()); let n = 0;
   $('#qx').hidden = !q;
-  const best = $('#best'), bc = $('.cat[data-t="best"]'); if (best) best.hidden = !!q; if (bc) bc.hidden = !!q;
+  const best = $('#best'), bc = $('.cat[data-t="best"]'), fe = $('#feature'); if (best) best.hidden = !!q; if (bc) bc.hidden = !!q; if (fe) fe.hidden = !!q;
   document.querySelectorAll('section.sec').forEach(sec => {
     let c = 0; sec.querySelectorAll('.dish').forEach(d => { const ok = !q || d.dataset.q.includes(q); d.hidden = !ok; if (ok) c++; });
     sec.hidden = !c; n += c; const cat = $(`.cat[data-t="${sec.id}"]`); if (cat) cat.hidden = !c;
@@ -64,6 +66,13 @@ function serve(k) {
   $('#serve').innerHTML = `${it.i ? `<div class="photo">${x}<img src="${it.i}" alt="${esc(nm(it))}"></div>` : ''}<div class="card${it.i ? '' : ' solo'}">${it.i ? '' : x}
     <h4>${esc(nm(it))}</h4><div class="alt">${esc(alt(it))}</div>${note(it)}${d ? `<p class="ds">${esc(d)}</p>` : ''}
     <div class="row"><span class="pr">${it.p ? num(it.p) + `<i>${cur()}</i>` : price(0)}</span></div></div>`;
+  $('#serve').scrollTop = 0;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('open')));
+  $('#x').onclick = closeServe;
+}
+function serveFeature() {   // the big photo opens like a dish, without a price
+  $('#serve').innerHTML = `<div class="photo"><button class="x" id="x" aria-label="close">×</button><img src="${FEATURE.i}" alt="${esc(nm(FEATURE))}"></div>
+    <div class="card"><h4>${esc(nm(FEATURE))}</h4><div class="alt">${esc(alt(FEATURE))}</div></div>`;
   $('#serve').scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('open')));
   $('#x').onclick = closeServe;
@@ -97,5 +106,5 @@ $('#qx').onclick = () => { $('#q').value = ''; search(); $('#q').focus(); };
 setLang(L);
 fetch('data/menu.json', {cache: 'no-cache'})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(m => { DATA = m.sections; GROUPS = m.groups; render(); })
+  .then(m => { DATA = m.sections; GROUPS = m.groups; FEATURE = m.feature || null; render(); })
   .catch(e => { console.error('menu.json failed to load', e); $('#empty').hidden = false; });
