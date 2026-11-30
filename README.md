@@ -73,3 +73,12 @@ python3 -m http.server 8000
 - **https://christmas.murad-menu.pages.dev/** (رابط الـ QR): نفس المنيو بالظبط، والـ Worker تبعه بيضيف `<script src="js/xmas.js"></script>` على الصفحة.
 
 الرابطين بيقروا من فرع `main`، فأي تعديل على المنيو بيبيّن عالاتنين. بعد الأعياد بينعاد نشر رابط الـ QR بدون إضافة السطر، وبيصير متل الأساسي بدون ما يتغيّر الرابط.
+
+### النشر على Cloudflare Pages
+
+مشروع Pages اسمه `murad-menu`، وكل رابط فيه ملف `_worker.js` واحد بيقرا الملفات من فرع `main` على GitHub. نسختهن محفوظة بمجلد `deploy/`:
+
+- `deploy/worker-main.js`: للرابط الأساسي `murad-menu.pages.dev` (فرع النشر `main`).
+- `deploy/worker-qr-christmas.js`: لرابط الـ QR `christmas.murad-menu.pages.dev` (فرع النشر `christmas`)، وهو نفس الأول بس بيضيف الكريسماس.
+
+**لترجيع رابط الـ QR بدون كريسماس:** انشر `deploy/worker-main.js` كـ `_worker.js` على فرع النشر `christmas` بمشروع `murad-menu` (Cloudflare Pages ← Create deployment ← Branch: `christmas`). الرابط ما بيتغيّر.
