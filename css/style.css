@@ -110,6 +110,8 @@ section.sec{padding:0 14px;scroll-margin-top:170px}
 .grid.small small{display:none}
 /* a small dish without a photo: the seal sits above the card instead of over the name */
 .grid.small .dish.nophoto{padding-top:24px}.grid.small .dish.nophoto .seal{top:-12px}
+/* a section where no dish has a photo (e.g. Bread): no room needed for plates above the cards */
+.grid.text{padding-top:14px;gap:12px}
 .empty{text-align:center;color:var(--mute);padding:50px 30px;font-size:15px;line-height:1.8}
 .foot{text-align:center;color:var(--mute);font-size:12px;line-height:1.8;padding:36px 20px calc(40px + env(safe-area-inset-bottom))}
 

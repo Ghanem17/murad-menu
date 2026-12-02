@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- placeholder picture for the Bread section: replace with a real photo (and update "c" in data/menu.json) -->
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#1f3550"/><stop offset="1" stop-color="#0b1320"/></radialGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3a35a"/><stop offset=".55" stop-color="#c47a32"/><stop offset="1" stop-color="#8f521c"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c37f"/><stop offset="1" stop-color="#d99448"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="292" rx="150" ry="22" fill="#000" opacity=".35"/>
+  <!-- loaf -->
+  <path d="M62 250 C58 178 118 132 200 132 C282 132 342 178 338 250 C336 276 318 290 292 290 L108 290 C82 290 64 276 62 250 Z" fill="url(#crust)"/>
+  <path d="M84 236 C84 184 132 152 200 152 C268 152 316 184 316 236 C300 222 268 214 200 214 C132 214 100 222 84 236 Z" fill="url(#top)" opacity=".85"/>
+  <!-- scores -->
+  <g stroke="#7a4114" stroke-width="9" stroke-linecap="round" fill="none" opacity=".75">
+    <path d="M128 176 C140 196 146 212 148 228"/>
+    <path d="M182 162 C192 184 196 202 198 222"/>
+    <path d="M236 162 C246 184 250 202 252 222"/>
+    <path d="M286 178 C292 196 294 210 294 224"/>
+  </g>
+  <!-- sesame -->
+  <g fill="#fff3dc" opacity=".9">
+    <ellipse cx="112" cy="206" rx="4" ry="2.4" transform="rotate(-30 112 206)"/>
+    <ellipse cx="160" cy="190" rx="4" ry="2.4" transform="rotate(20 160 190)"/>
+    <ellipse cx="214" cy="182" rx="4" ry="2.4" transform="rotate(-15 214 182)"/>
+    <ellipse cx="266" cy="192" rx="4" ry="2.4" transform="rotate(35 266 192)"/>
+    <ellipse cx="300" cy="212" rx="4" ry="2.4" transform="rotate(-25 300 212)"/>
+    <ellipse cx="140" cy="226" rx="4" ry="2.4" transform="rotate(10 140 226)"/>
+    <ellipse cx="226" cy="214" rx="4" ry="2.4" transform="rotate(-40 226 214)"/>
+  </g>
+  <path d="M110 150 C140 136 170 130 200 130" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

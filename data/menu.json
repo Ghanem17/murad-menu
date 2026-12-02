@@ -247,6 +247,12 @@
       {"ar": "وافل لوتس", "en": "Lotus Waffle", "d": "", "de": "", "p": 7000, "i": "img/m78289.webp", "s": false},
       {"ar": "وافل نوتيلا", "en": "Nutella Waffle", "d": "", "de": "", "p": 7000, "i": "img/m78290.webp", "s": false}
     ]},
+    {"ar": "خبز", "en": "Bread", "g": "sweet", "c": "img/cat-bread.svg", "items": [
+      {"ar": "خبز باللحم", "en": "Meat Bread", "d": "", "de": "", "i": "", "s": false},
+      {"ar": "خبز بالجبن", "en": "Cheese Bread", "d": "", "de": "", "i": "", "s": false},
+      {"ar": "خبز بالحلقوم", "en": "Turkish Delight Bread", "d": "", "de": "", "i": "", "s": false},
+      {"ar": "خبز بالنوتيلا", "en": "Nutella Bread", "d": "", "de": "", "i": "", "s": false}
+    ]},
     {"ar": "الحلويات", "en": "Desserts", "g": "sweet", "c": "img/cat-8935.webp", "items": [
       {"ar": "كيك لوتس", "en": "Lotus Cake", "d": "", "de": "", "p": 7000, "i": "img/m78291.webp", "s": false},
       {"ar": "جيز كيك لوتس", "en": "Lotus Cheesecake", "d": "", "de": "", "p": 7000, "i": "", "s": false},

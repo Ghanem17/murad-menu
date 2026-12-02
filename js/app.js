@@ -18,7 +18,7 @@ const norm = s => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replac
 function seal(p) { return p ? `<span class="seal">${num(p)}<i>${cur()}</i></span>` : `<span class="seal ask">${t('ask')}</span>`; }
 function dish(it, s, si, ii) {
   const q = norm([it.ar, it.en, s.ar, s.en].join(' '));
-  return `<button class="dish${it.i ? '' : ' nophoto'}" data-k="${si}|${ii}" data-q="${esc(q)}">${it.i ? `<span class="pl"><img src="${it.i}" alt="" loading="lazy"></span>` : ''}${seal(it.p)}${it.s && !s.compact ? `<span class="sig">${t('sig')}</span>` : ''}<b>${esc(nm(it))}</b><small>${esc(alt(it))}</small>${note(it)}</button>`;
+  return `<button class="dish${it.i ? '' : ' nophoto'}" data-k="${si}|${ii}" data-q="${esc(q)}">${it.i ? `<span class="pl"><img src="${it.i}" alt="" loading="lazy"></span>` : ''}${it.p == null ? '' : seal(it.p)}${it.s && !s.compact ? `<span class="sig">${t('sig')}</span>` : ''}<b>${esc(nm(it))}</b><small>${esc(alt(it))}</small>${note(it)}</button>`;
 }
 function render() {
   BEST = DATA.flatMap((s, si) => s.items.map((it, ii) => [s, si, it, ii]).filter(x => x[2].best));
@@ -30,7 +30,7 @@ function render() {
   DATA.forEach((s, si) => {
     if (s.g !== g) { g = s.g; const G = GROUPS.find(x => x.k === g); h += `<div class="group">${esc(G ? nm(G) : g)}</div>`; }
     h += `<section class="sec" id="s${si}"><div class="sec-h"><div><h3>${esc(nm(s))}</h3><em>${esc(alt(s))}</em></div></div>
-      <div class="grid${s.compact ? ' small' : ''}">${s.items.map((it, ii) => dish(it, s, si, ii)).join('')}</div></section>`;
+      <div class="grid${s.compact ? ' small' : ''}${s.items.some(it => it.i) ? '' : ' text'}">${s.items.map((it, ii) => dish(it, s, si, ii)).join('')}</div></section>`;
   });
   $('#list').innerHTML = h;
   if (FEATURE) $('#list').insertAdjacentHTML('afterbegin', `<button class="feature" id="feature"><img src="${FEATURE.i}" alt="${esc(nm(FEATURE))}" fetchpriority="high"><span class="cap"><b>${esc(nm(FEATURE))}</b><small>${esc(alt(FEATURE))}</small></span></button>`);
@@ -65,7 +65,7 @@ function serve(k) {
   const x = '<button class="x" id="x" aria-label="close">×</button>';
   $('#serve').innerHTML = `${it.i ? `<div class="photo">${x}<img src="${it.i}" alt="${esc(nm(it))}"></div>` : ''}<div class="card${it.i ? '' : ' solo'}">${it.i ? '' : x}
     <h4>${esc(nm(it))}</h4><div class="alt">${esc(alt(it))}</div>${note(it)}${d ? `<p class="ds">${esc(d)}</p>` : ''}
-    <div class="row"><span class="pr">${it.p ? num(it.p) + `<i>${cur()}</i>` : price(0)}</span></div></div>`;
+    ${it.p == null ? '' : `<div class="row"><span class="pr">${it.p ? num(it.p) + `<i>${cur()}</i>` : price(0)}</span></div>`}</div>`;
   $('#serve').scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('open')));
   $('#x').onclick = closeServe;
