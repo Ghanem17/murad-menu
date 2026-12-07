@@ -18,7 +18,7 @@ const norm = s => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replac
 function seal(p) { return p ? `<span class="seal">${num(p)}<i>${cur()}</i></span>` : `<span class="seal ask">${t('ask')}</span>`; }
 function dish(it, s, si, ii) {
   const q = norm([it.ar, it.en, s.ar, s.en].join(' '));
-  return `<button class="dish${it.i ? '' : ' nophoto'}" data-k="${si}|${ii}" data-q="${esc(q)}">${it.i ? `<span class="pl"><img src="${it.i}" alt="" loading="lazy"></span>` : ''}${it.p == null ? '' : seal(it.p)}${it.s && !s.compact ? `<span class="sig">${t('sig')}</span>` : ''}<b>${esc(nm(it))}</b><small>${esc(alt(it))}</small>${note(it)}</button>`;
+  return `<button class="dish${it.i ? '' : ' nophoto'}" data-k="${si}|${ii}" data-q="${esc(q)}">${it.i ? `<span class="pl"><img src="${it.i}" alt="" loading="lazy"${it.o ? ` style="object-position:${it.o}"` : ''}></span>` : ''}${it.p == null ? '' : seal(it.p)}${it.s && !s.compact ? `<span class="sig">${t('sig')}</span>` : ''}<b>${esc(nm(it))}</b><small>${esc(alt(it))}</small>${note(it)}</button>`;
 }
 function render() {
   BEST = DATA.flatMap((s, si) => s.items.map((it, ii) => [s, si, it, ii]).filter(x => x[2].best));
